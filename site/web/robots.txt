@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://storydown.pages.dev/sitemap.xml
