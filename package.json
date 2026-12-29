@@ -1,0 +1,38 @@
+{
+  "name": "storydown",
+  "version": "1.0.0",
+  "description": "Write a few plain lines, get a moving storyboard. No AI, no account, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ilham Fachrudin (https://ilhamfachrudin.pages.dev)",
+  "repository": "github:ilhamfachrudin-24/storydown",
+  "keywords": [
+    "storyboard",
+    "animatic",
+    "shot-list",
+    "film",
+    "video",
+    "svg",
+    "text-to-storyboard",
+    "previs"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./auto": "./src/auto.js"
+  },
+  "bin": {
+    "storydown": "bin/storydown.js"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test",
+    "tidy": "npx prettier@3 --write ."
+  }
+}

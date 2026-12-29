@@ -1,0 +1,10 @@
+# Monday, 6 a.m.
+shape: 9:16
+
+1s, close: a clock, bedroom, dawn
+2s, medium: a sad man in a grey shirt, kitchen
+"Monday."
+2s, close, push in: a red cup on a table
+2s, medium: the happy man with the cup
+"Better."
+3s, wide, follow: he runs in the city, morning

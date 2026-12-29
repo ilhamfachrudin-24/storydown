@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storydown: write a few plain lines, get a moving storyboard</title>
+    <meta
+      name="description"
+      content="Write your shots in plain words and watch them as a moving storyboard. Free, open source, no AI and no account."
+    />
+    <meta property="og:title" content="Storydown" />
+    <meta property="og:description" content="Write a few plain lines, get a moving storyboard." />
+    <link rel="icon" href="site/icon.svg" />
+    <link rel="stylesheet" href="site/style.css" />
+    <script type="module" src="site/page.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Storydown</h1>
+      <p>Write a few plain lines, get a moving storyboard.</p>
+      <a href="https://github.com/ilhamfachrudin-24/storydown">Code on GitHub</a>
+    </header>
+
+    <main>
+      <section class="script" aria-label="Your script">
+        <div class="bar">
+          <label for="example">Start with</label>
+          <select id="example"></select>
+        </div>
+        <div class="sheet">
+          <pre id="marks" aria-hidden="true"></pre>
+          <textarea id="text" spellcheck="false" aria-label="Your script" aria-describedby="notes"></textarea>
+        </div>
+        <ul class="key" aria-label="What the colours mean">
+          <li><mark class="camera">camera</mark></li>
+          <li><mark class="person">people</mark></li>
+          <li><mark class="thing">things</mark></li>
+          <li><mark class="place">place and time</mark></li>
+          <li><mark class="wear">looks</mark></li>
+          <li><mark class="verb">action</mark></li>
+        </ul>
+        <ul id="notes" role="status"></ul>
+      </section>
+
+      <section class="film" aria-label="The storyboard">
+        <div id="screen"></div>
+        <div class="bar">
+          <button id="play" type="button">Pause</button>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Place in the film" />
+          <output id="clock">0.0 s</output>
+        </div>
+        <ol id="strip"></ol>
+        <div class="bar save">
+          <button id="save-video" type="button">Save video</button>
+          <button id="save-svg" type="button">Save moving SVG</button>
+          <button id="save-sheet" type="button">Save sheet</button>
+          <button id="copy" type="button">Copy link</button>
+        </div>
+        <p id="said" role="status"></p>
+      </section>
+    </main>
+
+    <section class="how">
+      <h2>One line is one shot</h2>
+      <p>
+        Before the colon: how long, how close, and how the camera moves, in any order. After it: what we see.
+        A line in quotes is what is said.
+      </p>
+      <pre class="sample">
+3s, close, push in: a lantern on a table, night
+"He never let it go out."</pre>
+      <p>
+        The time of day, the place and the clothes stay as they are until you change them. “The man” is the
+        man from before, and “a man” is somebody new. Words that Storydown can draw are marked while you type.
+      </p>
+      <h2>Words it can draw</h2>
+      <div id="words"></div>
+      <h2>In your own page</h2>
+      <p>Add the script once. Every storyboard written this way then moves by itself.</p>
+      <pre class="sample">
+&lt;pre class="storydown"&gt;
+wide, 4s: a boat on the sea, sunset
+&lt;/pre&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/ilhamfachrudin-24/storydown/src/auto.js"&gt;&lt;/script&gt;</pre>
+      <p>
+        Something missing?
+        <a href="https://github.com/ilhamfachrudin-24/storydown/blob/main/CONTRIBUTING.md">Draw it</a>: one
+        thing is a few lines of code.
+      </p>
+    </section>
+
+    <footer>
+      Made by <a href="https://ilhamfachrudin.pages.dev">Ilham Fachrudin</a> with AI coding tools. Free to
+      use, also for paid work (MIT). Your text stays in this browser.
+    </footer>
+  </body>
+</html>
