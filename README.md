@@ -92,7 +92,7 @@ The result is one SVG with CSS animations inside. It has no script and loads not
 ## Limits
 
 - It matches words, it doesn't understand sentences. “A man who is not wearing a hat” gets a hat.
-- It only reads English for now.
+- It reads English and Indonesian. The language is found by itself.
 - Everybody faces right, and there is one style of drawing.
 - Two or three people or things in a shot work best.
 

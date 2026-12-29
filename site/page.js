@@ -8,6 +8,7 @@ const EXAMPLES = {
   "rainy-ride": "The Rainy Ride",
   letter: "The Letter",
   "coffee-ad": "Monday, 6 a.m.",
+  "cahaya-terakhir": "Cahaya Terakhir (Indonesia)",
 };
 const KEEP = "storydown-text";
 const text = $("text");
@@ -65,9 +66,38 @@ function strip() {
   });
 }
 
+// the words of the language that somebody writes in
+function list() {
+  if ($("words").lang === it.language) {
+    return;
+  }
+  $("words").lang = it.language;
+  $("words").innerHTML = [
+    ["thing", "Things"],
+    ["person", "People"],
+    ["wear", "Clothes"],
+    ["verb", "Actions"],
+    ["place", "Places"],
+    ["time", "Time"],
+    ["weather", "Weather"],
+    ["mood", "Mood"],
+    ["colour", "Colours"],
+    ["size", "How close"],
+    ["camera", "Camera moves"],
+  ]
+    .map(
+      ([k, name]) =>
+        `<div><h3>${name}</h3><p>${Object.values(LANGUAGES[it.language][k])
+          .map((w) => w[0])
+          .join(", ")}</p></div>`,
+    )
+    .join("");
+}
+
 function draw(second = 0) {
   it = parse(text.value);
   mark();
+  list();
   screen.innerHTML = film(it, { id: "f" });
   animations = screen.firstChild.getAnimations({ subtree: true });
   goTo(Math.min(second, Math.max(0, it.sec - 0.01)));
@@ -225,26 +255,7 @@ $("copy").onclick = async () => {
 };
 
 // ---- the start ----
-$("words").innerHTML = [
-  ["thing", "Things"],
-  ["person", "People"],
-  ["wear", "Clothes"],
-  ["verb", "Actions"],
-  ["place", "Places"],
-  ["time", "Time"],
-  ["weather", "Weather"],
-  ["mood", "Mood"],
-  ["colour", "Colours"],
-  ["size", "How close"],
-  ["camera", "Camera moves"],
-]
-  .map(
-    ([k, name]) =>
-      `<div><h3>${name}</h3><p>${Object.values(LANGUAGES.en[k])
-        .map((w) => w[0])
-        .join(", ")}</p></div>`,
-  )
-  .join("");
+
 $("example").innerHTML = `<option value="">an example</option>${Object.entries(EXAMPLES)
   .map(([k, n]) => `<option value="${k}">${n}</option>`)
   .join("")}`;

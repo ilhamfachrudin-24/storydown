@@ -198,6 +198,46 @@ test("every language names everything that can be drawn", () => {
   }
 });
 
+test("Indonesian: the colour comes after the thing, and a word said twice is one word", () => {
+  const f = parse(`seorang pria tua berjaket kuning berjalan ke pantai membawa lentera, malam
+pria tua itu mengendarai mobil merah
+tiga anak-anak di dekat sebuah rumah
+seekor kucing di kursi biru`);
+  assert.equal(f.language, "id");
+  const [man] = f.shots[0].cast;
+  assert.deepEqual(
+    [man.id, man.age, man.wear, man.verb, man.holds.id],
+    ["man", "old", { coat: "yellow" }, "walk", "lantern"],
+  );
+  assert.deepEqual([f.shots[0].place, f.shots[0].time], ["sea", "night"]);
+  assert.deepEqual(
+    f.shots[1].cast.map((x) => [x.id, x.colour ?? x.wear.coat]),
+    [
+      ["man", "yellow"],
+      ["car", "red"],
+    ],
+  );
+  assert.deepEqual(
+    f.shots[2].cast.map((x) => [x.id, x.count]),
+    [
+      ["boy", 3],
+      ["house", 1],
+    ],
+  );
+  assert.deepEqual(
+    f.shots[3].cast.map((x) => [x.id, x.colour, x.prep]),
+    [
+      ["cat", undefined, undefined],
+      ["chair", "blue", "in"],
+    ],
+  );
+});
+
+test("the language can be chosen", () => {
+  assert.equal(parse("language: id\nwide: studio").language, "id");
+  assert.equal(parse("a boat on the sea").language, "en");
+});
+
 test("the examples are understood completely", () => {
   const folder = new URL("../examples/", import.meta.url);
   for (const file of readdirSync(folder).filter((f) => f.endsWith(".txt"))) {

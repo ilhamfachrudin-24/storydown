@@ -1,8 +1,9 @@
 // From plain lines to a film: a list of shots with everything the drawing needs to know.
 import en from "./lang/en.js";
+import id from "./lang/id.js";
 import { THINGS } from "./things/index.js";
 
-export const LANGUAGES = { en };
+export const LANGUAGES = { en, id };
 export const SHAPES = { "16:9": [1600, 900], "9:16": [900, 1600], "1:1": [1080, 1080], "4:5": [1080, 1350] };
 
 // The groups that hold several names, and the groups that are only a list of words
